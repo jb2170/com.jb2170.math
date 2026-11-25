@@ -71,7 +71,7 @@
   <h4 class="proof-section">Setup</h4>
   <p>Let $(x_n)$ be a sequence.</p>
   <p>Let $(x_n^j)$ where $j \in \lbrace 1, \dots, K \rbrace$ be subsequences of $(x_n)$ such that $\forall n \; \exists j$ such that $x_n \in (x_n^j)$. In other words: every term in the sequence $(x_n)$ is found in at least one of the $K$ subsequences $(x_n^j)$.</p>
-  <p>Suppose also that $\exists L \in \R$ such that $\forall j \in \lbrace 1, \dots, K \rbrace$ we have $(x_n^j)$ converges $L$. In other words: each of the $K$ subsequences $(x_n^j)$ converges to a common limit $L$.</p>
+  <p>Suppose also that $\exists L \in \R$ such that $\forall j \in \lbrace 1, \dots, K \rbrace$ we have $(x_n^j)$ converges to $L$. In other words: each of the $K$ subsequences $(x_n^j)$ converges to a common limit $L$.</p>
 
   <h4 class="proof-section">Claim</h4>
   <p>$(x_n)$ itself also converges to $L$.</p>
@@ -95,7 +95,7 @@
   <h4 class="proof-section">Setup</h4>
   <p>Let $(x_n)$ be a sequence.</p>
   <p>Let $(x_n^j)$ where $j \in \N$ be subsequences of $(x_n)$ such that $\forall n \; \exists j$ such that $x_n \in (x_n^j)$. In other words: every term in the sequence $(x_n)$ is found in at least one of the subsequences $(x_n^j)$, of which there are countably infinite many.</p>
-  <p>Suppose also that $\exists L \in \R$ such that $\forall j \in \N$ we have $(x_n^j)$ converges $L$. In other words: each of the subsequences $(x_n^j)$ converges to a common limit $L$.</p>
+  <p>Suppose also that $\exists L \in \R$ such that $\forall j \in \N$ we have $(x_n^j)$ converges to $L$. In other words: each of the subsequences $(x_n^j)$ converges to a common limit $L$.</p>
 
   <h4 class="proof-section">Claim</h4>
   <p>$(x_n)$ itself also converges to $L$.</p>
@@ -134,7 +134,7 @@
     <p>$(x_n^{\infty}) = ({\color{red} \frac{1}{1}}), ({\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{2}}), ({\color{lime} \frac{1}{1}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}), ({\color{aqua} \frac{1}{1}}, {\color{lime} \frac{1}{2}}, {\color{darkorange} \frac{1}{3}}, {\color{red} \frac{1}{4}}), ({\color{blue} \frac{1}{1}}, {\color{aqua} \frac{1}{2}}, {\color{lime} \frac{1}{3}}, {\color{darkorange} \frac{1}{4}}, {\color{red} \frac{1}{5}}), \dots$</p>
   </details>
 
-  <p>Overall I think that method 1 is slightly clearer in convincing one that it works, and I like that the colors end up in order. Method two has its truncated harmonic sequence blocks in descending order, which looks nice, but requires more mental overhead in its construction when inserting the next harmonic sequence. It's because in method 2 we're always inserting after the <em>first</em> (red) sequence rather than after the <em>previous</em>, when constructing $(x_n^{m})$ from $(x_n^{m-1})$, which leads to the parenthesised blocks filling from right-to-left.</p>
+  <p>Overall I think that method 1 is slightly clearer in convincing one that it works, and I like that the colors end up in order. Method 2 has its truncated harmonic sequence blocks in descending order, which looks nice, but requires more mental overhead in its construction when inserting the next harmonic sequence. It's because in method 2 we're always inserting after the <em>first</em> (red) sequence rather than after the <em>previous</em>, when constructing $(x_n^{m})$ from $(x_n^{m-1})$, which leads to the parenthesised blocks filling from right-to-left.</p>
 
   <p>Finally, scrolling through {{< cite/inline "Gowers's post" "https://gowers.wordpress.com/2008/08/16/just-do-it-proofs/#:~:text=Example%205" >}}, example 5 inspires me to put our sequence from method 1 in a tabular (matrix-like) form:</p>
   <table>
