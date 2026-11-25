@@ -16,7 +16,9 @@
       // ignoreHtmlClass: ".*",
       // processHtmlClass: "math",
     },
+    loader: { load: ["[tex]/color"] },
     tex: {
+      packages: { "[+]": ["color"] },
       inlineMath: { "[+]": [["$", "$"]] },
       macros: {
         b: ["\\mathbf{#1}", 1], // \b{M} becomes \mathbf{M}
@@ -99,7 +101,110 @@
   <p>$(x_n)$ itself also converges to $L$.</p>
 
   <h4 class="proof-section">Counterexample</h4>
-  <p>Timothy Gowers's <q>{{< cite/inline "just do it" "https://gowers.wordpress.com/2008/08/16/just-do-it-proofs/" >}}</q>. Saw in CMS, pretty cool Fields Medalist. Let's start with our favourite convergent sequence, the harmonic sequence $x_n = 1/n$.</p>
+
+  <details open="true">
+    <summary class="big-summary">Method 1</summary>
+    <p>Our approach reminds me of Timothy Gowers's <q>{{< cite/inline "just do it" "https://gowers.wordpress.com/2008/08/16/just-do-it-proofs/" >}}</q> blogpost. I saw him in the CMS at Cambridge a few times in 2017-2020; it's pretty cool and inspiring to see a {{< cite/inline "Fields Medalist" "https://en.wikipedia.org/wiki/Fields_Medal#:~:text=Timothy%20Gowers" >}} in our natural environment!</p>
+
+    <p>Let's start with our favourite non-negative decreasing convergent (to 0) sequence, the harmonic sequence $x_n = 1/n$. Let's denote it as $(x_n^1)$, where the $1$ is an index like above, not an exponent.</p>
+
+    <p>$(x_n^1) = {\color{red} \frac{1}{1}}, {\color{red} \frac{1}{2}}, {\color{red} \frac{1}{3}}, {\color{red} \frac{1}{4}}, \dots$</p>
+
+    <p>We can use multiple copies of $(x_n^1)$ to build up super-sequences $(x_n^2)$, $(x_n^3)$ etc, which <q>constructively converge</q> to a <q>limit sequence</q> $(x_n^{\infty})$. This is non-standard terminology but will become clear. $(x_n^{\infty})$ contains infinitely many copies of $(x_n^{1})$, which converges to 0, but $(x_n^{\infty})$ itself can be made to not converge.</p>
+
+    <p>Let's try to create $(x_n^2)$. We can't exactly place two copies of a sequence one after the other as there are infinitely many terms in each, so we need a way to interleave them. Let's try $(x_n^2) = {\color{red} \frac{1}{1}}, {\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{2}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}, {\color{darkorange} \frac{1}{3}}, {\color{red} \frac{1}{4}}, {\color{darkorange} \frac{1}{4}}, \dots$, a simple alternation (no pun intended as to this article's first part). This works but it's one of those situations where it's too small to see a pattern just yet.</p>
+
+    <p>If we were to construct $(x_n^3)$ etc the same way, enumerating all the $\frac{1}{1}$ then all the $\frac{1}{2}$ etc, this leads to a bunch-up of $(x_n^m)$ containing $m$ copies of $\frac{1}{1}$ at the head of the sequence. This bunch-up blows up as $m \to \infty$, leading to $(x_n^{\infty})$'s only candidate being $x_n^{\infty} = \frac{1}{1}$ which doesn't serve as a counterexample; we have clearly lost the harmonic subsequences.</p>
+
+    <p>What if, to avoid the bunch-up, $(x_n^m)$ were decapitated by $m-1$ terms, ie skip the first $m-1$ insertions of the harmonic sequence to construct $(x_n^m)$ from $(x_n^{m-1})$? This leads to $(x_n^{\infty}) = {\color{red} \frac{1}{1}}, {\color{red} \frac{1}{2}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}, {\color{darkorange} \frac{1}{3}}, {\color{lime} \frac{1}{3}}, {\color{red} \frac{1}{4}}, {\color{darkorange} \frac{1}{4}}, {\color{lime} \frac{1}{4}}, {\color{aqua} \frac{1}{4}}, \dots$, which constructively converges as $m \to \infty$, however the overall sequence $(x_n^{\infty})$ clearly converges to 0. What did we lose which makes $(x_n^{\infty}) \to 0$? The answer is that now each fraction $\frac{1}{j}$ only appears $j$ times in $(x_n^{\infty})$, whereas if we were to have them appearing infinitely often then the sequence would not converge. Explicitly, there would be infinitely many $\frac{1}{1}$ <q>spikes</q> keeping $(x_n^{\infty})$ away from our intuitive limit 0, and nor could $(x_n^{\infty})$ converge to $\frac{1}{1}$ as mutatis-mutandis there would be infinitely many $\frac{1}{2}$ spikes. Bonus point: this behaviour generalises to {{< cite/inline "Hausdorff Spaces" "https://en.wikipedia.org/wiki/Hausdorff_space" >}}; if $x_n \to l$ and $x_n = y$ infinitely often then $l = y$.</p>
+
+    <p>The sequence above, whilst not the right solution, <em>did</em> solve the bunch-up problem. Looking at it with colour highlighting one can see the staggered appearances of the first (and subsequent) terms of each harmonic subsequence. Perhaps if we start each harmonic subsequence <em>without</em> decapitating it then we have something closer to an answer? $(x_n^{\infty}) = {\color{red} \frac{1}{1}}, {\color{red} \frac{1}{2}}, {\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{3}}, {\color{darkorange} \frac{1}{2}}, {\color{lime} \frac{1}{1}}, {\color{red} \frac{1}{4}}, {\color{darkorange} \frac{1}{3}}, {\color{lime} \frac{1}{2}}, {\color{aqua} \frac{1}{1}}, \dots$. This looks promising, and indeed does suffice as an answer!</p>
+
+    <p>We gracefully stumbled towards that counterexample. Here are a few more terms, parenthesised for ease of reading (though it's interesting to note that the parentheses' positions aren't a direct choice from our method, but an emergent end-state; understanding the method is more important than understanding presentation of the result):</p>
+    <p>$(x_n^{\infty}) = ({\color{red} \frac{1}{1}}), ({\color{red} \frac{1}{2}}, {\color{darkorange} \frac{1}{1}}), ({\color{red} \frac{1}{3}}, {\color{darkorange} \frac{1}{2}}, {\color{lime} \frac{1}{1}}), ({\color{red} \frac{1}{4}}, {\color{darkorange} \frac{1}{3}}, {\color{lime} \frac{1}{2}}, {\color{aqua} \frac{1}{1}}), ({\color{red} \frac{1}{5}}, {\color{darkorange} \frac{1}{4}}, {\color{lime} \frac{1}{3}}, {\color{aqua} \frac{1}{2}}, {\color{blue} \frac{1}{1}}), \dots$</p>
+  </details>
+
+  <details open="true">
+    <summary class="big-summary">Method 2</summary>
+    <p>Alternatively, my original attempt for this article did not involve the decapitation introspection; I went directly to implementing a staggering mechanism to construct $(x_n^m)$ from $(x_n^{m-1})$.</p>
+    <p>Starting with $(x_n^2) = {\color{red} \frac{1}{1}}, {\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{2}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}, {\color{darkorange} \frac{1}{3}}, {\color{red} \frac{1}{4}}, {\color{darkorange} \frac{1}{4}}, \dots$ from earlier, we notice that we inserted the second harmonic sequence term by term after each term of the first one (red), starting after $\frac{1}{1}$. To construct $(x_n^3)$, what if we insert the next harmonic sequence term by term after the first one, starting after $\frac{1}{2}$? $(x_n^3) = {\color{red} \frac{1}{1}}, {\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{2}}, {\color{lime} \frac{1}{1}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}, {\color{lime} \frac{1}{2}}, {\color{darkorange} \frac{1}{3}}, {\color{red} \frac{1}{4}}, {\color{lime} \frac{1}{3}}, {\color{darkorange} \frac{1}{4}}, \dots$. And then to create $(x_n^4)$ insert the next harmonic sequence starting after the red $\frac{1}{3}$. $(x_n^4) = {\color{red} \frac{1}{1}}, {\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{2}}, {\color{lime} \frac{1}{1}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}, {\color{aqua} \frac{1}{1}}, {\color{lime} \frac{1}{2}}, {\color{darkorange} \frac{1}{3}}, {\color{red} \frac{1}{4}}, {\color{aqua} \frac{1}{2}}, {\color{lime} \frac{1}{3}}, {\color{darkorange} \frac{1}{4}}, \dots$.</p>
+
+    <p>This leads to $(x_n^{\infty}) = {\color{red} \frac{1}{1}}, {\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{2}}, {\color{lime} \frac{1}{1}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}, {\color{aqua} \frac{1}{1}}, {\color{lime} \frac{1}{2}}, {\color{darkorange} \frac{1}{3}}, {\color{red} \frac{1}{4}}, {\color{blue} \frac{1}{1}}, {\color{aqua} \frac{1}{2}}, {\color{lime} \frac{1}{3}}, {\color{darkorange} \frac{1}{4}}, {\color{red} \frac{1}{5}}, \dots$ which is just a rearranged version of method 1's counterexample. Here are a few more terms, parenthesised for aesthetics as in method 1:</p>
+
+    <p>$(x_n^{\infty}) = ({\color{red} \frac{1}{1}}), ({\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{2}}), ({\color{lime} \frac{1}{1}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}), ({\color{aqua} \frac{1}{1}}, {\color{lime} \frac{1}{2}}, {\color{darkorange} \frac{1}{3}}, {\color{red} \frac{1}{4}}), ({\color{blue} \frac{1}{1}}, {\color{aqua} \frac{1}{2}}, {\color{lime} \frac{1}{3}}, {\color{darkorange} \frac{1}{4}}, {\color{red} \frac{1}{5}}), \dots$</p>
+  </details>
+
+  <p>Overall I think that method 1 is slightly clearer in convincing one that it works, and I like that the colors end up in order. Method two has its truncated harmonic sequence blocks in descending order, which looks nice, but requires more mental overhead in its construction when inserting the next harmonic sequence. It's because in method 2 we're always inserting after the <em>first</em> (red) sequence rather than after the <em>previous</em>, when constructing $(x_n^{m})$ from $(x_n^{m-1})$, which leads to the parenthesised blocks filling from right-to-left.</p>
+
+  <p>Finally, scrolling through {{< cite/inline "Gowers's post" "https://gowers.wordpress.com/2008/08/16/just-do-it-proofs/#:~:text=Example%205" >}}, example 5 inspires me to put our sequence from method 1 in a tabular (matrix-like) form:</p>
+  <table>
+    <tbody>
+      <tr>
+        <td>${\color{red} \frac{1}{1}}$</td>
+      </tr>
+      <tr>
+        <td>${\color{red} \frac{1}{2}}$</td>
+        <td>${\color{darkorange} \frac{1}{1}}$</td>
+      </tr>
+      <tr>
+        <td>${\color{red} \frac{1}{3}}$</td>
+        <td>${\color{darkorange} \frac{1}{2}}$</td>
+        <td>${\color{lime} \frac{1}{1}}$</td>
+      </tr>
+      <tr>
+        <td>${\color{red} \frac{1}{4}}$</td>
+        <td>${\color{darkorange} \frac{1}{3}}$</td>
+        <td>${\color{lime} \frac{1}{2}}$</td>
+        <td>${\color{aqua} \frac{1}{1}}$</td>
+      </tr>
+      <tr>
+        <td>${\color{red} \frac{1}{5}}$</td>
+        <td>${\color{darkorange} \frac{1}{4}}$</td>
+        <td>${\color{lime} \frac{1}{3}}$</td>
+        <td>${\color{aqua} \frac{1}{2}}$</td>
+        <td>${\color{blue} \frac{1}{1}}$</td>
+      </tr>
+      <tr>
+        <td>$\dots$</td>
+        <td>$\dots$</td>
+        <td>$\dots$</td>
+        <td>$\dots$</td>
+        <td>$\dots$</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>read from top-to-bottom left-to-right. Nice!</p>
+
+  <!-- <table>
+    <tbody>
+      <tr>
+        <td>$(x_n^{\infty})$</td>
+        <td>$ = $</td>
+        <td>${\color{red} \frac{1}{1}}$</td>
+        <td>$,$</td>
+        <td>${\color{red} \frac{1}{2}}, {\color{darkorange} \frac{1}{1}}$</td>
+        <td>$,$</td>
+        <td>${\color{red} \frac{1}{3}}, {\color{darkorange} \frac{1}{2}}, {\color{lime} \frac{1}{1}}$</td>
+        <td>$,$</td>
+        <td>${\color{red} \frac{1}{4}}, {\color{darkorange} \frac{1}{3}}, {\color{lime} \frac{1}{2}}, {\color{aqua} \frac{1}{1}}$</td>
+        <td>$,$</td>
+        <td>$\dots$</td>
+      </tr>
+      <tr>
+        <td>$(x_n^{\infty})$</td>
+        <td>$ = $</td>
+        <td>${\color{red} \frac{1}{1}}$</td>
+        <td>$,$</td>
+        <td>${\color{darkorange} \frac{1}{1}}, {\color{red} \frac{1}{2}}$</td>
+        <td>$,$</td>
+        <td>${\color{lime} \frac{1}{1}}, {\color{darkorange} \frac{1}{2}}, {\color{red} \frac{1}{3}}$</td>
+        <td>$,$</td>
+        <td>${\color{aqua} \frac{1}{1}}, {\color{lime} \frac{1}{2}}, {\color{darkorange} \frac{1}{3}}, {\color{red} \frac{1}{4}}$</td>
+        <td>$,$</td>
+        <td>$\dots$</td>
+      </tr>
+    </tbody>
+  </table> -->
 </details>
 
 <!-- <p>Did we need decreasing.</p> -->
